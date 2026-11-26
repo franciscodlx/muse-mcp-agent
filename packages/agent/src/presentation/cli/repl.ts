@@ -24,7 +24,10 @@ const STATUS_NOTES: Record<TurnResult['status'], string | null> = {
 
 /** Traduce errores de la API a mensajes accionables (por tipo, nunca por texto). */
 export function describeError(error: unknown): string {
-  if (error instanceof Anthropic.AuthenticationError) {
+  if (
+    error instanceof Anthropic.AuthenticationError ||
+    (error instanceof Anthropic.AnthropicError && /authentication method/i.test(error.message))
+  ) {
     return 'Credenciales de Anthropic inválidas: define ANTHROPIC_API_KEY o ejecuta `ant auth login`.';
   }
   if (error instanceof Anthropic.RateLimitError)

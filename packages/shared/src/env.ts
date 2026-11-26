@@ -17,12 +17,16 @@ export function loadDotEnv(path = '.env'): void {
 /**
  * Valida un objeto de entorno contra un schema de Zod y devuelve la config tipada.
  * Falla rápido (al arrancar) con un mensaje que lista todas las variables inválidas.
+ *
+ * Una variable vacía (`FOO=` en `.env`) se trata como no definida, para que se
+ * apliquen los defaults y los campos opcionales no fallen su validación.
  */
 export function parseEnv<TSchema extends z.ZodType>(
   schema: TSchema,
   env: Record<string, string | undefined> = process.env,
 ): z.infer<TSchema> {
-  const result = schema.safeParse(env);
+  const defined = Object.fromEntries(Object.entries(env).filter(([, value]) => value?.trim()));
+  const result = schema.safeParse(defined);
   if (result.success) return result.data;
 
   const issues = result.error.issues

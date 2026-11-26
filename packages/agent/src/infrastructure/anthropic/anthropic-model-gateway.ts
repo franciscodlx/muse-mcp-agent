@@ -19,7 +19,10 @@ export interface AnthropicGatewayOptions {
 }
 
 const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
-/** Reintentos ante fallos que NO son errores de la API (conexión cortada, JSON de tool input ilegible). */
+/**
+ * Reintentos ante un stream que se corta a medias (conexión caída, tool input ilegible).
+ * Lo que falla antes del primer evento (credenciales, config) no se reintenta: fallaría igual.
+ */
 const MAX_STREAM_RETRIES = 2;
 
 /**
@@ -51,6 +54,8 @@ export class AnthropicModelGateway implements ModelGateway {
         request.signal ? { signal: request.signal } : {},
       );
 
+      const progress = { started: false };
+      stream.on('streamEvent', () => (progress.started = true));
       stream.on('text', (delta) => observer.onTextDelta?.(delta));
       stream.on('thinking', (delta) => observer.onThinkingDelta?.(delta));
 
@@ -60,7 +65,10 @@ export class AnthropicModelGateway implements ModelGateway {
         return message;
       } catch (error) {
         const retryable =
-          !(error instanceof Anthropic.APIError) && !request.signal?.aborted && attempt < MAX_STREAM_RETRIES;
+          progress.started &&
+          !(error instanceof Anthropic.APIError) &&
+          !request.signal?.aborted &&
+          attempt < MAX_STREAM_RETRIES;
         if (!retryable) throw error;
         this.options.logger.warn({ err: error, attempt }, 'stream interrumpido; reintentando el turno');
         observer.onRetry?.('La respuesta se interrumpió; reintentando…');

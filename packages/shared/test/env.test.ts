@@ -16,6 +16,15 @@ describe('parseEnv', () => {
     expect(config).toEqual({ PORT: 3000, API_KEY: 'secret', DEBUG: true });
   });
 
+  it('trata las variables vacías como no definidas', () => {
+    const optional = z.object({
+      TOKEN: z.string().min(16).optional(),
+      PORT: z.coerce.number().default(3000),
+    });
+
+    expect(parseEnv(optional, { TOKEN: '', PORT: '  ' })).toEqual({ PORT: 3000 });
+  });
+
   it('lanza ConfigError listando todas las variables inválidas', () => {
     expect(() => parseEnv(schema, { PORT: '-1' })).toThrow(ConfigError);
     expect(() => parseEnv(schema, { PORT: '-1' })).toThrow(/PORT[\s\S]*API_KEY/);
