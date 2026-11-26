@@ -1,0 +1,17 @@
+{
+  "name": "@muse-agent/muse-client",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cliente tipado de la Meta Model API (Muse Spark chat/visión y Muse Image).",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  }
+}

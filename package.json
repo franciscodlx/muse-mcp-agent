@@ -1,0 +1,42 @@
+{
+  "name": "muse-mcp-agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente IA en TypeScript (Claude API) que usa herramientas propias expuestas vía Model Context Protocol, incluidas capacidades de Meta Muse.",
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "clean": "tsc -b --clean",
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check && pnpm test",
+    "agent": "node --conditions=development --import tsx packages/agent/src/main/index.ts",
+    "server:stdio": "node --conditions=development --import tsx packages/mcp-server/src/main/stdio.ts",
+    "server:http": "node --conditions=development --import tsx packages/mcp-server/src/main/http.ts",
+    "inspector": "npx @modelcontextprotocol/inspector node --conditions=development --import tsx packages/mcp-server/src/main/stdio.ts",
+    "start:agent": "node packages/agent/dist/main/index.js",
+    "start:http": "node packages/mcp-server/dist/main/http.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.7",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.8",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

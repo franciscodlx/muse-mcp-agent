@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "muse-studio": {
+      "command": "node",
+      "args": ["packages/mcp-server/dist/main/stdio.js"],
+      "env": {
+        "DATA_DIR": "./data",
+        "LOG_LEVEL": "warn"
+      }
+    }
+  }
+}

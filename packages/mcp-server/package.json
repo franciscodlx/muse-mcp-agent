@@ -1,0 +1,30 @@
+{
+  "name": "@muse-agent/mcp-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Servidor MCP 'muse-studio': notas persistentes + capacidades de Meta Muse (chat, visión, imagen).",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "muse-studio-mcp": "./dist/main/stdio.js"
+  },
+  "exports": {
+    ".": {
+      "development": "./src/presentation/mcp/create-server.ts",
+      "types": "./dist/presentation/mcp/create-server.d.ts",
+      "default": "./dist/presentation/mcp/create-server.js"
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@muse-agent/muse-client": "workspace:*",
+    "@muse-agent/shared": "workspace:*",
+    "express": "5.3.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6"
+  }
+}

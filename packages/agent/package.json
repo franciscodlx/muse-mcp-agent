@@ -1,0 +1,19 @@
+{
+  "name": "@muse-agent/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Agente CLI sobre la Claude API que consume herramientas vía MCP.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "muse-agent": "./dist/main/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@muse-agent/shared": "workspace:*",
+    "zod": "4.6.7"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.base.json",
+  "//": "Programa único para tests, ESLint y archivos de configuración. No emite: el build real lo hace `tsc -b`.",
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "noEmit": true,
+    "customConditions": ["development"]
+  },
+  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "*.config.ts"]
+}
